@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 ermos. Free to copy into any site: https://opensource.org/license/mit
+
 // Call this from a click: browsers refuse to ask for permission otherwise.
 export async function subscribe(publicKey) {
   if (!('PushManager' in window)) throw new Error('This browser has no push notifications.')
