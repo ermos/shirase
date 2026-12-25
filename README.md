@@ -162,4 +162,4 @@ To add a brick, implement `brick` in `internal/app/bricks.go`, register it in `N
 
 ## License
 
-MIT
+[AGPL v3](LICENSE). If you change Shirase and let others use it over a network, offer them your source code.
