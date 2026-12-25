@@ -163,3 +163,5 @@ To add a brick, implement `brick` in `internal/app/bricks.go`, register it in `N
 ## License
 
 [AGPL v3](LICENSE). If you change Shirase and let others use it over a network, offer them your source code.
+
+The two files you copy into your own site, `shirase-push.js` and `shirase-sw.js`, are under the [MIT license](https://opensource.org/license/mit) instead, so your site can stay closed source.
