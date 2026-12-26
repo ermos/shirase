@@ -73,6 +73,28 @@ Only `channel` and `to` are common to all, the rest depends on the channel. A fi
 
 Every channel also takes `expires_in`, in seconds: how long to keep trying, 24 hours by default. Lower it for what is useless late, such as a login code.
 
+### From Go
+
+```sh
+go get github.com/ermos/shirase/client
+```
+
+```go
+import shirase "github.com/ermos/shirase/client"
+
+notifier, err := shirase.New("https://shirase.example.com", os.Getenv("SHIRASE_API_KEY"))
+
+id, err := notifier.Send(ctx, shirase.Message{
+	Channel:        shirase.Email,
+	To:             []string{"kim@example.com"},
+	Subject:        "Welcome",
+	Text:           "Glad to have you.",
+	IdempotencyKey: "welcome-42",
+})
+```
+
+`Send` tries up to 5 times while Shirase does not answer, without ever making two messages. Give it a context with a deadline to wait less. `Get` and `Find` follow a message, `Alert` raises an [alert](#alerts). No dependencies.
+
 ## Follow a message
 
 You rarely need to. For those that matter, ask by id, or by the reference you sent as `Idempotency-Key`:
@@ -164,4 +186,4 @@ To add a brick, implement `brick` in `internal/app/bricks.go`, register it in `N
 
 [AGPL v3](LICENSE). If you change Shirase and let others use it over a network, offer them your source code.
 
-The two files you copy into your own site, `shirase-push.js` and `shirase-sw.js`, are under the [MIT license](https://opensource.org/license/mit) instead, so your site can stay closed source.
+The two files you copy into your own site, `shirase-push.js` and `shirase-sw.js`, are under the [MIT license](https://opensource.org/license/mit) instead, so your site can stay closed source. So is the Go client, in [`client/`](client/LICENSE).
